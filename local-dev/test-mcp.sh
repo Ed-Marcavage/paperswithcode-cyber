@@ -3,7 +3,7 @@
 set -euo pipefail
 : "${SCRATCH:?Set SCRATCH to a writable temporary directory}"
 profile_dir=$(cd "$(dirname "$0")" && pwd)
-clone=${1:-/Users/edmarcavage/Documents/me/2027/pwc-cli-cyber}
+clone=${1:-${PWC_CLI_DIR:-$profile_dir/../../pwc-cli-cyber}}
 tree=$(mktemp -d "$SCRATCH/mcp-test.XXXXXX")
 export UV_CACHE_DIR="$SCRATCH/uv-cache"
 export PWC_SITE_URL=http://localhost:8140
