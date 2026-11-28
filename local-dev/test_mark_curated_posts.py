@@ -127,10 +127,11 @@ class CuratedPostsTest(unittest.TestCase):
         entries = load_manifest(json.loads(MANIFEST.read_text()))
         self.assertGreater(len(entries), 0)
         self.assertEqual(sorted(e["curated_pin"] for e in entries.values() if "curated_pin" in e), list(range(1, 10)))
-        self.assertEqual(entries["arxiv.org/abs/2609.18120"], {"curated_pin": 1})
-        self.assertEqual(entries["boozallen.com/insights/cyber/cyber-weapon-index.html"], {"curated_pin": 2})
+        self.assertEqual(entries["arxiv.org/abs/2611.31547"], {"curated_pin": 1})
+        self.assertEqual(entries["wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn"], {"curated_pin": 2})
+        self.assertEqual(entries["arxiv.org/abs/2611.33486"], {"curated_pin": 3})
         trail = entries["blog.trailofbits.com/2026/10/21/your-ai-agent-fixed-the-bug-but-what-else-did-it-change"]
-        self.assertEqual(trail["curated_pin"], 3)
+        self.assertNotIn("curated_pin", trail)
         self.assertEqual(trail["curated_company"], "Trail of Bits")
 
     def test_apply_mirrors_only_reviews_clears_stale_pins_and_is_idempotent(self):
